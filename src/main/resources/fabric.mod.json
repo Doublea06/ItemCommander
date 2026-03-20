@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "itemcom",
+	"version": "${version}",
+	"name": "ItemCommander",
+	"description": "Server-side mod, that executes commands on special items use",
+	"authors": [
+        "Doublea06"
+	],
+	"contact": {
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/itemcom/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"d06.itemcom.ItemCommander"
+		],
+		"client": [
+			"d06.itemcom.ItemCommanderClient"
+		]
+	},
+	"mixins": [
+		"itemcom.mixins.json",
+		{
+			"config": "itemcom.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.1",
+		"minecraft": "~1.21.10",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

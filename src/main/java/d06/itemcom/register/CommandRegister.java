@@ -37,20 +37,16 @@ public class CommandRegister {
                                                         .executes(context -> {
                                                             ServerCommandSource source = context.getSource();
                                                             String commandsStr = StringArgumentType.getString(context, "commands");
-                                                            // Разделяем команды по запятой (удобно для перечисления)
                                                             String[] commandArray = commandsStr.split("\\s*,\\s*");
 
-                                                            // Предмет в основной руке
                                                             ItemStack stack = source.getPlayer().getMainHandStack();
                                                             if (stack.isEmpty()) {
                                                                 source.sendError(Text.literal("В основной руке нет предмета"));
                                                                 return 0;
                                                             }
 
-                                                            // Создаём NBT для хранения команд
                                                             NbtList commandList = new NbtList();
                                                             for (String cmd : commandArray) {
-                                                                // Убираем начальный "/" если есть, чтобы не ломать выполнение
                                                                 if (cmd.startsWith("/")) cmd = cmd.substring(1);
                                                                 commandList.add(NbtString.of(cmd));
                                                             }
@@ -60,7 +56,6 @@ public class CommandRegister {
                                                             nbt.put("UseCommands", commandList);
                                                             nbt.put("UseCooldown", cooldown);
 
-                                                            // Сохраняем в компонент CUSTOM_DATA
                                                             stack.set(DataComponentTypes.CUSTOM_DATA, NbtComponent.of(nbt));
 
                                                             boolean shouldLogCooldown = IntegerArgumentType.getInteger(context, "cooldown") > 0;
@@ -79,20 +74,16 @@ public class CommandRegister {
                                                                 .executes(context -> {
                                                                     ServerCommandSource source = context.getSource();
                                                                     String commandsStr = StringArgumentType.getString(context, "commands");
-                                                                    // Разделяем команды по запятой (удобно для перечисления)
                                                                     String[] commandArray = commandsStr.split("\\s*,\\s*");
 
-                                                                    // Предмет в основной руке
                                                                     ItemStack stack = source.getPlayer().getMainHandStack();
                                                                     if (stack.isEmpty()) {
                                                                         source.sendError(Text.literal("В основной руке нет предмета"));
                                                                         return 0;
                                                                     }
 
-                                                                    // Создаём NBT для хранения команд
                                                                     NbtList commandList = new NbtList();
                                                                     for (String cmd : commandArray) {
-                                                                        // Убираем начальный "/" если есть, чтобы не ломать выполнение
                                                                         if (cmd.startsWith("/")) cmd = cmd.substring(1);
                                                                         commandList.add(NbtString.of(cmd));
                                                                     }
@@ -104,7 +95,6 @@ public class CommandRegister {
                                                                     nbt.put("TickCooldown", cooldown);
                                                                     nbt.put("TickSlot", slot);
 
-                                                                    // Сохраняем в компонент CUSTOM_DATA
                                                                     stack.set(DataComponentTypes.CUSTOM_DATA, NbtComponent.of(nbt));
 
                                                                     boolean shouldLogCooldown = IntegerArgumentType.getInteger(context, "cooldown") > 0;

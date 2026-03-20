@@ -69,9 +69,8 @@ public class CommanderHelper {
         }
         List<String> commands = getUseCommands(stack);
         if (commands.isEmpty()) {
-            return ActionResult.PASS; // ничего не делаем, передаём дальше
+            return ActionResult.PASS;
         }
-        // Выполняем команды
         executeCommands(world, player, commands);
 
         NbtComponent nbtComponent = stack.get(DataComponentTypes.CUSTOM_DATA);
@@ -83,7 +82,6 @@ public class CommanderHelper {
             }
         }
 
-        // Возвращаем SUCCESS, чтобы остановить стандартное использование предмета
         return ActionResult.SUCCESS;
     }
     public static void tryExecuteTickCommands(ServerWorld world, PlayerEntity player, ItemStack stack) {

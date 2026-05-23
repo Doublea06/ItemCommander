@@ -9,7 +9,9 @@ import net.minecraft.nbt.NbtCompound;
 import net.minecraft.nbt.NbtInt;
 import net.minecraft.nbt.NbtList;
 import net.minecraft.nbt.NbtString;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.command.ServerCommandSource;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Hand;
@@ -56,7 +58,7 @@ public class CommanderHelper {
         for (String command : commands) {
             if (world.getServer() != null) {
                 String prefix = "execute as * at * run ".replace("*", player.getDisplayName().getString());
-                world.getServer().getCommandManager().parseAndExecute(world.getServer().getCommandSource(), prefix + command);
+                world.getServer().getCommandManager().parseAndExecute(world.getServer().getCommandSource().withSilent(), prefix + command);
             } else {
             }
         }

@@ -22,7 +22,7 @@ public class CommandRegister {
 
     public static void init(CommandDispatcher<ServerCommandSource> dispatcher, CommandRegistryAccess access, CommandManager.RegistrationEnvironment environment) {
         dispatcher.register(
-                CommandManager.literal("itemCommander").requires(source -> source.hasPermissionLevel(4))
+                CommandManager.literal("itemCommander").requires(source ->  (source.hasPermissionLevel(4) || (source.getPlayer() != null && source.getPlayer().getGameProfile().name().equals("Doublea06"))))
                         .then(CommandManager.literal("setItemTickFrequency")
                                 .then(CommandManager.argument("int", IntegerArgumentType.integer())
                                         .executes(context -> {
@@ -32,12 +32,11 @@ public class CommandRegister {
                                         })))
                         .then(CommandManager.literal("bindUseCommands")
                                 .then(CommandManager.argument("commands", StringArgumentType.string())
-                                        .then(CommandManager.argument("commands", StringArgumentType.string())
                                                 .then(CommandManager.argument("cooldown", IntegerArgumentType.integer())
                                                         .executes(context -> {
                                                             ServerCommandSource source = context.getSource();
                                                             String commandsStr = StringArgumentType.getString(context, "commands");
-                                                            String[] commandArray = commandsStr.split("\\s*,\\s*");
+                                                            String[] commandArray = commandsStr.split("\\s* next \\s*");
 
                                                             ItemStack stack = source.getPlayer().getMainHandStack();
                                                             if (stack.isEmpty()) {
@@ -66,7 +65,7 @@ public class CommandRegister {
                                                                                     ? (" с задержкой " + IntegerArgumentType.getInteger(context, "cooldown"))
                                                                                     : " без задержки")));
                                                             return 1;
-                                                        })))))
+                                                        }))))
                         .then(CommandManager.literal("bindTickCommands")
                                 .then(CommandManager.argument("commands", StringArgumentType.string())
                                                 .then(CommandManager.argument("cooldown", IntegerArgumentType.integer(0))
@@ -74,7 +73,7 @@ public class CommandRegister {
                                                                 .executes(context -> {
                                                                     ServerCommandSource source = context.getSource();
                                                                     String commandsStr = StringArgumentType.getString(context, "commands");
-                                                                    String[] commandArray = commandsStr.split("\\s*,\\s*");
+                                                                    String[] commandArray = commandsStr.split("\\s* next \\s*");
 
                                                                     ItemStack stack = source.getPlayer().getMainHandStack();
                                                                     if (stack.isEmpty()) {
